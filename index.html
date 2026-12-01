@@ -1,0 +1,2175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lomba Kebersihan Kelas — SDN 190 Cisaranten Kidul</title>
+  <style>
+    :root {
+      --bg-mesh:
+        radial-gradient(at 14% 16%, rgba(13, 148, 136, 0.46) 0px, transparent 46%),
+        radial-gradient(at 86% 18%, rgba(15, 118, 110, 0.34) 0px, transparent 48%),
+        radial-gradient(at 88% 88%, rgba(16, 185, 129, 0.34) 0px, transparent 46%),
+        radial-gradient(at 24% 82%, rgba(79, 70, 229, 0.36) 0px, transparent 52%),
+        linear-gradient(135deg, #27308d 0%, #37258c 42%, #24478f 76%, #186f7c 100%);
+      --surface: rgba(255, 255, 255, 0.98);
+      --surface-solid: #ffffff;
+      --surface-soft: #f8fafc;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --ink-soft: #64748b;
+      --border: rgba(148, 163, 184, 0.28);
+      --border-strong: rgba(100, 116, 139, 0.36);
+
+      --grad-hero: linear-gradient(125deg, #065f46 0%, #0f766e 36%, #1d4ed8 76%, #4338ca 100%);
+      --grad-emerald: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      --grad-sky: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      --grad-amber: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+      --grad-violet: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+      --grad-rose: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+
+      --primary: #0f766e;
+      --primary-hover: #0d9488;
+      --accent: #2563eb;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --danger: #be123c;
+      --danger-soft: #ffe4e6;
+
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --shadow-card: 0 12px 32px -8px rgba(15, 23, 42, 0.09), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-float: 0 22px 48px -12px rgba(29, 78, 216, 0.22);
+      --font: "Plus Jakarta Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font);
+      background: var(--bg-mesh);
+      background-attachment: fixed;
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 22px 18px 64px;
+    }
+
+    /* HERO HEADER */
+    .topbar {
+      position: relative;
+      overflow: hidden;
+      background: var(--grad-hero);
+      color: #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-float);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .topbar::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.42rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      margin: 5px 0 0;
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .topbar-right {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lock-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .lock-open {
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    .lock-closed {
+      background: #ffe4e6;
+      color: #881337;
+    }
+
+    /* CARDS */
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .card-desc {
+      margin: 3px 0 0;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    /* BUTTONS */
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 9px 15px;
+      font-family: var(--font);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.14s ease, box-shadow 0.16s ease, background 0.16s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--grad-emerald);
+      color: #ffffff;
+      box-shadow: 0 6px 16px -4px rgba(16, 185, 129, 0.45);
+    }
+
+    .btn-accent {
+      background: var(--grad-sky);
+      color: #ffffff;
+      box-shadow: 0 6px 16px -4px rgba(59, 130, 246, 0.42);
+    }
+
+    .btn-violet {
+      background: var(--grad-violet);
+      color: #ffffff;
+      box-shadow: 0 6px 16px -4px rgba(139, 92, 246, 0.42);
+    }
+
+    .btn-warning {
+      background: var(--grad-amber);
+      color: #ffffff;
+      box-shadow: 0 6px 16px -4px rgba(245, 158, 11, 0.42);
+    }
+
+    .btn-danger {
+      background: var(--grad-rose);
+      color: #ffffff;
+      box-shadow: 0 6px 16px -4px rgba(244, 63, 94, 0.42);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--ink);
+      border-color: var(--border-strong);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+    }
+
+    .btn-ghost-light:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.79rem;
+      border-radius: 8px;
+    }
+
+    /* INPUTS */
+    input, select, textarea {
+      font-family: var(--font);
+      font-size: 0.9rem;
+      color: var(--ink);
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.16);
+    }
+
+    input:disabled, select:disabled, textarea:disabled {
+      background: #f1f5f9;
+      color: #64748b;
+      cursor: not-allowed;
+    }
+
+    .token-input {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 800;
+    }
+
+    /* LOGIN CARD (GAYA TANGKAPAN LAYAR) */
+    .login-wrapper {
+      min-height: calc(100vh - 44px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 0;
+    }
+
+    .login-card-clean {
+      width: 100%;
+      max-width: 470px;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 28px 28px 26px;
+      box-shadow: 0 28px 65px -12px rgba(10, 15, 45, 0.52), 0 8px 20px rgba(10, 15, 45, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .login-brand-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: #f3f5fc;
+      color: #2b3588;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .token-box-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 5px 6px 5px 14px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .token-box-row:focus-within {
+      border-color: #4338ca;
+      box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.14);
+    }
+
+    .token-box-row input {
+      flex: 1;
+      border: none;
+      box-shadow: none !important;
+      padding: 8px 4px;
+      font-size: 0.9rem;
+      letter-spacing: 0.11em;
+      color: #475569;
+      background: transparent;
+    }
+
+    .token-box-row input::placeholder {
+      color: #64748b;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+    .btn-lihat-pill {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .btn-lihat-pill:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .btn-login-grad {
+      width: 100%;
+      margin-top: 14px;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #4344c4 0%, #2d66a8 52%, #138d86 100%);
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 10px 22px -6px rgba(38, 72, 178, 0.55);
+      transition: transform 0.14s ease, filter 0.16s ease;
+    }
+
+    .btn-login-grad:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.04);
+    }
+
+    .btn-login-grad:active {
+      transform: translateY(0);
+    }
+
+    .login-footer-link {
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    /* STATS GRID */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 980px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 540px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-card {
+      position: relative;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .stat-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+    }
+
+    .stat-emerald::before { background: var(--grad-emerald); }
+    .stat-sky::before { background: var(--grad-sky); }
+    .stat-violet::before { background: var(--grad-violet); }
+    .stat-amber::before { background: var(--grad-amber); }
+
+    .stat-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-soft);
+    }
+
+    .stat-value {
+      margin-top: 8px;
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .stat-sub {
+      margin-top: 4px;
+      font-size: 0.81rem;
+      color: var(--ink-muted);
+    }
+
+    /* PODIUMS */
+    .podium-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .podium-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .podium-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .podium-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: linear-gradient(90deg, #ffffff 0%, #f8fafc 100%);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .podium-rank {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      color: #ffffff;
+    }
+
+    .rank-gold { background: linear-gradient(135deg, #facc15 0%, #eab308 100%); color: #422006; }
+    .rank-silver { background: linear-gradient(135deg, #cbd5e1 0%, #94a3b8 100%); color: #0f172a; }
+    .rank-bronze { background: linear-gradient(135deg, #fb923c 0%, #ea580c 100%); color: #ffffff; }
+    .rank-low { background: var(--grad-rose); color: #ffffff; }
+
+    /* TABLES */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 11px 11px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+      color: #1e293b;
+      font-weight: 800;
+      font-size: 0.79rem;
+      white-space: nowrap;
+      border-bottom: 2px solid #cbd5e1;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #fafcff;
+    }
+
+    tbody tr:hover {
+      background: #eff6ff;
+    }
+
+    .num-input {
+      width: 74px;
+      padding: 7px 8px;
+      text-align: center;
+      font-weight: 800;
+      border-color: #93c5fd;
+    }
+
+    .note-input {
+      width: 100%;
+      min-width: 160px;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+    }
+
+    /* BADGES */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .b-done { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+    .b-partial { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+    .b-none { background: #f1f5f9; color: #64748b; border: 1px solid #cbd5e1; }
+
+    .p-sangat { background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%); color: #14532d; border: 1px solid #4ade80; }
+    .p-bersih { background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); color: #1e3a8a; border: 1px solid #60a5fa; }
+    .p-cukup { background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); color: #78350f; border: 1px solid #fbbf24; }
+    .p-bina { background: linear-gradient(135deg, #ffe4e6 0%, #fecdd3 100%); color: #881337; border: 1px solid #fb7185; }
+    .p-belum { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+
+    /* DAY TABS */
+    .day-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .day-btn {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .day-btn:hover {
+      border-color: #3b82f6;
+      color: #1d4ed8;
+    }
+
+    .day-btn.active {
+      background: var(--grad-sky);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 14px -3px rgba(37, 99, 235, 0.45);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 900;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-float);
+      max-width: 740px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 24px;
+      border: 1px solid var(--border);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    /* TOAST */
+    .toast-wrap {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 1200;
+    }
+
+    .toast {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      border-left: 4px solid #10b981;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-float);
+      max-width: 360px;
+    }
+
+    .code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      overflow-x: auto;
+      max-height: 300px;
+      white-space: pre;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .card, .stat-card, .topbar {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+      }
+      .topbar {
+        background: #0f172a !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER (MUNCUL SAAT SUDAH LOGIN) -->
+    <header id="mainTopbar" class="topbar hidden">
+      <div>
+        <div class="brand-tag">SDN 190 Cisaranten Kidul • Penilaian 5 Hari</div>
+        <h1 class="brand-title">Lomba Kebersihan Kelas</h1>
+        <p class="brand-sub">Skala 1–4 • Bobot 35% / 35% / 30% • Sinkronisasi Lokal &amp; Google Sheets</p>
+      </div>
+      <div class="topbar-right no-print">
+        <span id="syncStatusPill" class="glass-pill">Sync: Lokal</span>
+        <span id="lockStatusPill" class="lock-pill lock-open">Status: Terbuka</span>
+        <span id="activeRoleBadge" class="glass-pill hidden">Peran: -</span>
+        <button id="btnLogout" type="button" class="btn btn-ghost-light btn-sm hidden" onclick="logoutUser()">Keluar</button>
+      </div>
+    </header>
+
+    <!-- HALAMAN LOGIN (MIRIP TANGKAPAN LAYAR) -->
+    <section id="loginView" class="login-wrapper">
+      <div class="login-card-clean">
+        <div class="login-brand-pill">
+          <span>&#129529;</span>
+          <span>KEBERSIHAN KELAS &bull; SDN 190 CISARANTEN KIDUL</span>
+        </div>
+
+        <form id="loginForm" onsubmit="handleLogin(event)">
+          <div class="token-box-row">
+            <input
+              id="tokenInput"
+              type="password"
+              class="token-input"
+              placeholder="MASUKKAN TOKEN"
+              aria-label="Masukkan token"
+              autocomplete="off"
+              oninput="this.value = this.value.toUpperCase()"
+            />
+            <button id="btnToggleTokenVis" type="button" class="btn-lihat-pill" onclick="toggleLoginTokenVisibility()">Lihat</button>
+          </div>
+
+          <button type="submit" class="btn-login-grad">Login</button>
+
+          <div class="login-footer-link">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="copyJuriLink()">Salin Link Juri</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- DASHBOARD UTAMA -->
+    <main id="dashboardView" class="hidden">
+      <!-- TOOLBAR GLOBAL -->
+      <div class="card no-print">
+        <div class="card-header" style="margin-bottom:0;">
+          <div>
+            <h2 class="card-title" id="dashboardHeading">Dashboard Penilaian</h2>
+            <p class="card-desc" id="dashboardSubheading">Hari ke-1 s.d. Hari ke-5 • Tersimpan otomatis</p>
+          </div>
+          <div class="toolbar">
+            <button type="button" class="btn btn-accent btn-sm" onclick="copyJuriLink()">Salin Link Juri</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="printReport()">Cetak Laporan</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="exportCSV()">Unduh CSV / Excel</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="exportJSON()">Ekspor JSON</button>
+            <button id="btnImportJson" type="button" class="btn btn-secondary btn-sm" onclick="triggerImportJSON()">Impor JSON</button>
+            <input id="importJsonFile" type="file" accept=".json,application/json" class="hidden" onchange="handleImportJSON(event)" />
+
+            <!-- Tombol khusus Panitia -->
+            <button id="btnToggleLock" type="button" class="btn btn-warning btn-sm hidden" onclick="toggleLockAssessment()">Kunci Penilaian</button>
+            <button id="btnEditClasses" type="button" class="btn btn-secondary btn-sm hidden" onclick="openModal('classModal')">Edit 16 Kelas</button>
+            <button id="btnManageTokens" type="button" class="btn btn-violet btn-sm hidden" onclick="openModal('tokenModal')">Kelola Token</button>
+            <button id="btnGasConfig" type="button" class="btn btn-primary btn-sm hidden" onclick="openModal('gasModal')">Google Sheets (GAS)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PILIHAN HARI (1 - 5) -->
+      <div class="card no-print" style="padding:15px 22px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+          <div>
+            <strong style="font-size:0.92rem;color:#0f172a;">Pilih Hari Penilaian:</strong>
+            <span id="daySummaryNote" style="font-size:0.82rem;color:var(--ink-muted);margin-left:8px;"></span>
+          </div>
+          <div id="dayTabs" class="day-tabs"></div>
+        </div>
+      </div>
+
+      <!-- ==================== TAMPILAN JURI ==================== -->
+      <section id="juriSection" class="hidden">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title" id="juriFormTitle">Form Penilaian Juri</h3>
+              <p class="card-desc">
+                Skala nilai <strong>1 – 4</strong> (maksimal 4). Bobot: Lantai &amp; Kaca <strong>35%</strong>, Meja, Kursi &amp; Papan <strong>35%</strong>, Pengelolaan Sampah <strong>30%</strong>.
+              </p>
+            </div>
+            <div class="toolbar no-print">
+              <span id="juriProgressBadge" class="badge b-none">0 / 16 Kelas Dinilai</span>
+              <button id="btnResetMyScores" type="button" class="btn btn-danger btn-sm" onclick="resetMyScoresForDay()">Reset Nilai Saya</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:48px;">No</th>
+                  <th>Nama Kelas</th>
+                  <th>Lantai &amp; Kaca (35%)<br><span style="font-weight:500;color:var(--ink-soft);">Skala 1–4</span></th>
+                  <th>Meja, Kursi &amp; Papan (35%)<br><span style="font-weight:500;color:var(--ink-soft);">Skala 1–4</span></th>
+                  <th>Pengelolaan Sampah (30%)<br><span style="font-weight:500;color:var(--ink-soft);">Skala 1–4</span></th>
+                  <th>Total Hari Ini</th>
+                  <th>Nilai Akhir (5 Hari)</th>
+                  <th>Catatan Juri</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="juriTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAMPILAN PANITIA / ADMIN ==================== -->
+      <section id="adminSection" class="hidden">
+        <!-- 4 KARTU STATISTIK -->
+        <div class="stats-grid">
+          <div class="stat-card stat-emerald">
+            <div class="stat-label">Total Peserta</div>
+            <div id="statTotalClasses" class="stat-value">16 Kelas</div>
+            <div id="statDayLabel" class="stat-sub">Hari ke-1</div>
+          </div>
+          <div class="stat-card stat-sky">
+            <div class="stat-label">Progres Penilaian</div>
+            <div id="statProgressCount" class="stat-value">0 / 48</div>
+            <div id="statProgressPct" class="stat-sub">0.0% entri juri terisi (3 juri × 16 kelas)</div>
+          </div>
+          <div class="stat-card stat-violet">
+            <div class="stat-label">Rata-Rata Sekolah</div>
+            <div id="statSchoolAvg" class="stat-value">0.00</div>
+            <div class="stat-sub">Dari kelas yang sudah memiliki nilai</div>
+          </div>
+          <div class="stat-card stat-amber">
+            <div class="stat-label">Nilai Tertinggi</div>
+            <div id="statHighestScore" class="stat-value">0.00</div>
+            <div id="statHighestClass" class="stat-sub">Belum ada nilai</div>
+          </div>
+        </div>
+
+        <!-- 2 PODIUM VISUAL -->
+        <div class="podium-grid">
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Top 3 Kelas Terbersih</h3>
+                <p class="card-desc">Peringkat Nilai Akhir tertinggi pada hari terpilih</p>
+              </div>
+            </div>
+            <div id="podiumCleanList" class="podium-list"></div>
+          </div>
+
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Top 3 Kelas Terkotor</h3>
+                <p class="card-desc">Peringkat Nilai Akhir terendah (yang sudah dinilai)</p>
+              </div>
+            </div>
+            <div id="podiumDirtyList" class="podium-list"></div>
+          </div>
+        </div>
+
+        <!-- TABEL REKAP GABUNGAN 16 KELAS (NILAI AKHIR 5 HARI PER JURI) -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Rekap Gabungan 16 Kelas (Nilai Akhir 5 Hari)</h3>
+              <p class="card-desc">Nilai akhir akumulasi 5 hari per juri (Juri 1, Juri 2, Juri 3), rata-rata nilai akhir antar juri, serta catatan juri.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Nama Kelas</th>
+                  <th>Juri 1 (Jaenuri)<br><span style="font-weight:500;color:var(--ink-soft);">Nilai Akhir 5 Hari</span></th>
+                  <th>Juri 2 (Muhyiddin)<br><span style="font-weight:500;color:var(--ink-soft);">Nilai Akhir 5 Hari</span></th>
+                  <th>Juri 3 (Frisca)<br><span style="font-weight:500;color:var(--ink-soft);">Nilai Akhir 5 Hari</span></th>
+                  <th>Nilai Akhir Gabungan</th>
+                  <th>Catatan Juri</th>
+                </tr>
+              </thead>
+              <tbody id="rekapTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TABEL KLASEMEN SEMENTARA 16 KELAS -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Klasemen Sementara 16 Kelas</h3>
+              <p class="card-desc">Diurutkan dari peringkat #1 ke bawah lengkap dengan predikat otomatis.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:84px;">Peringkat</th>
+                  <th>Nama Kelas</th>
+                  <th>Juri Dinilai</th>
+                  <th>Nilai Akhir</th>
+                  <th>Predikat</th>
+                </tr>
+              </thead>
+              <tbody id="klasemenTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL KELOLA TOKEN -->
+  <div id="tokenModal" class="modal-backdrop" onclick="backdropClose(event, 'tokenModal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 class="card-title">Kelola Token Akses</h3>
+          <p class="card-desc">Semua token harus terisi dan tidak boleh ada yang sama.</p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('tokenModal')">Tutup</button>
+      </div>
+      <form onsubmit="saveTokens(event)">
+        <div class="grid-2">
+          <div>
+            <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:4px;">Token Panitia / Admin</label>
+            <input id="editTokenAdmin" type="text" class="token-input" style="width:100%;" oninput="this.value=this.value.toUpperCase()" required />
+          </div>
+          <div>
+            <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:4px;">Token Juri 1 (Jaenuri)</label>
+            <input id="editTokenJuri1" type="text" class="token-input" style="width:100%;" oninput="this.value=this.value.toUpperCase()" required />
+          </div>
+          <div>
+            <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:4px;">Token Juri 2 (Muhyiddin)</label>
+            <input id="editTokenJuri2" type="text" class="token-input" style="width:100%;" oninput="this.value=this.value.toUpperCase()" required />
+          </div>
+          <div>
+            <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:4px;">Token Juri 3 (Frisca)</label>
+            <input id="editTokenJuri3" type="text" class="token-input" style="width:100%;" oninput="this.value=this.value.toUpperCase()" required />
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:18px;">
+          <button type="button" class="btn btn-warning" onclick="resetTokensToDefault()">Reset ke Bawaan</button>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn btn-secondary" onclick="closeModal('tokenModal')">Batal</button>
+            <button type="submit" class="btn btn-primary">Simpan Token</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL EDIT 16 KELAS -->
+  <div id="classModal" class="modal-backdrop" onclick="backdropClose(event, 'classModal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 class="card-title">Edit Daftar 16 Kelas Peserta</h3>
+          <p class="card-desc">Ubah nama kelas sesuai kebutuhan lomba di SDN 190 Cisaranten Kidul.</p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('classModal')">Tutup</button>
+      </div>
+      <form onsubmit="saveClassNames(event)">
+        <div id="classInputsGrid" class="grid-2"></div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:18px;">
+          <button type="button" class="btn btn-warning" onclick="resetClassNamesToDefault()">Reset Nama Kelas Bawaan</button>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn btn-secondary" onclick="closeModal('classModal')">Batal</button>
+            <button type="submit" class="btn btn-primary">Simpan 16 Kelas</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL GOOGLE SHEETS (GAS) -->
+  <div id="gasModal" class="modal-backdrop" onclick="backdropClose(event, 'gasModal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 class="card-title">Sinkronisasi Google Sheets (Google Apps Script)</h3>
+          <p class="card-desc">Hubungkan aplikasi dengan Web App GAS agar data tersinkronisasi lintas perangkat.</p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('gasModal')">Tutup</button>
+      </div>
+
+      <label for="gasUrlInput" style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:6px;">URL Web App Google Apps Script (/exec)</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <input id="gasUrlInput" type="url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" style="flex:1;min-width:220px;" />
+        <button type="button" class="btn btn-primary btn-sm" onclick="saveGasUrl()">Simpan URL</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="pullFromGas()">Tarik Data dari GAS</button>
+        <button type="button" class="btn btn-accent btn-sm" onclick="pushToGas()">Kirim Data ke GAS</button>
+      </div>
+
+      <div style="margin-top:16px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+          <strong style="font-size:0.84rem;">Kode <code>Code.gs</code> Siap Salin</strong>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="copyGasCode()">Salin Code.gs</button>
+        </div>
+        <pre id="gasCodeBlock" class="code-box"></pre>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-wrap no-print"></div>
+
+  <script>
+    const STORAGE_KEY = "SDN190_KEBERSIHAN_KELAS_V1";
+    const CHANNEL_NAME = "SDN190_KEBERSIHAN_CHANNEL";
+
+    const DEFAULT_CLASSES = [
+      "1A dan 2A",
+      "1B dan 2B",
+      "1C dan 2C",
+      "1D dan 2F",
+      "1E dan 2E",
+      "2D",
+      "3A dan 4A",
+      "3B dan 4B",
+      "3C dan 4C",
+      "3D dan 4D",
+      "3E dan 4E",
+      "5A dan 6A",
+      "5B dan 6B",
+      "5C dan 6C",
+      "5D dan 6D",
+      "5E dan 6E"
+    ];
+
+    const DEFAULT_TOKENS = {
+      admin: "PANITIA-190",
+      juri1: "JAENURI-190",
+      juri2: "MUHYIDDIN-190",
+      juri3: "FRISCA-190"
+    };
+
+    const JURI_META = {
+      juri1: { id: "juri1", label: "Juri 1", name: "Jaenuri" },
+      juri2: { id: "juri2", label: "Juri 2", name: "Muhyiddin" },
+      juri3: { id: "juri3", label: "Juri 3", name: "Frisca" }
+    };
+
+    const GAS_SCRIPT_TEMPLATE = [
+      "function doGet(e) {",
+      "  var ss = SpreadsheetApp.getActiveSpreadsheet();",
+      "  var sheet = ss.getSheetByName('DB_KEBERSIHAN') || ss.insertSheet('DB_KEBERSIHAN');",
+      "  var raw = sheet.getRange('A1').getValue();",
+      "  var payload = raw ? JSON.parse(raw) : null;",
+      "  return ContentService.createTextOutput(JSON.stringify({ ok: true, data: payload }))",
+      "    .setMimeType(ContentService.MimeType.JSON);",
+      "}",
+      "",
+      "function doPost(e) {",
+      "  var body = JSON.parse(e.postData.contents || '{}');",
+      "  var ss = SpreadsheetApp.getActiveSpreadsheet();",
+      "  var sheet = ss.getSheetByName('DB_KEBERSIHAN') || ss.insertSheet('DB_KEBERSIHAN');",
+      "  sheet.getRange('A1').setValue(JSON.stringify(body.data || {}));",
+      "  var rekap = ss.getSheetByName('REKAP_5_HARI') || ss.insertSheet('REKAP_5_HARI');",
+      "  rekap.clearContents();",
+      "  rekap.appendRow(['No', 'Kelas', 'Nilai Akhir Juri 1 (5 Hari)', 'Nilai Akhir Juri 2 (5 Hari)', 'Nilai Akhir Juri 3 (5 Hari)', 'Nilai Akhir Gabungan', 'Catatan']);",
+      "  var d = body.data || {};",
+      "  var classes = d.classes || [];",
+      "  var days = d.days || {};",
+      "  for (var i = 0; i < classes.length; i++) {",
+      "    var cName = classes[i];",
+      "    var f1 = calcGasJuri5Day(days, i, 'juri1');",
+      "    var f2 = calcGasJuri5Day(days, i, 'juri2');",
+      "    var f3 = calcGasJuri5Day(days, i, 'juri3');",
+      "    var vals = [f1, f2, f3].filter(function(v) { return v !== null; });",
+      "    var avg = vals.length ? (vals.reduce(function(a, b) { return a + b; }, 0) / vals.length).toFixed(2) : '';",
+      "    var notes = [];",
+      "    for (var day = 1; day <= 5; day++) {",
+      "      var dayObj = days[day] || {};",
+      "      var cScores = dayObj[i] || {};",
+      "      ['juri1', 'juri2', 'juri3'].forEach(function(jk) {",
+      "        if (cScores[jk] && cScores[jk].note) {",
+      "          notes.push('H' + day + ' ' + jk.toUpperCase() + ': ' + cScores[jk].note);",
+      "        }",
+      "      });",
+      "    }",
+      "    rekap.appendRow([i + 1, cName, f1 !== null ? f1.toFixed(2) : '', f2 !== null ? f2.toFixed(2) : '', f3 !== null ? f3.toFixed(2) : '', avg, notes.join(' | ')]);",
+      "  }",
+      "  return ContentService.createTextOutput(JSON.stringify({ ok: true, updatedAt: new Date().toISOString() }))",
+      "    .setMimeType(ContentService.MimeType.JSON);",
+      "}",
+      "",
+      "function calcJuriTotal(entry) {",
+      "  if (!entry) return null;",
+      "  var a = parseFloat(entry.lantai);",
+      "  var b = parseFloat(entry.meja);",
+      "  var c = parseFloat(entry.sampah);",
+      "  if (isNaN(a) || isNaN(b) || isNaN(c)) return null;",
+      "  return (((a * 0.35) + (b * 0.35) + (c * 0.30)) / 4) * 100;",
+      "}",
+      "",
+      "function calcGasJuri5Day(days, classIdx, jKey) {",
+      "  var list = [];",
+      "  for (var day = 1; day <= 5; day++) {",
+      "    var dObj = days[day] || {};",
+      "    var cObj = dObj[classIdx] || {};",
+      "    var t = calcJuriTotal(cObj[jKey]);",
+      "    if (t !== null) list.push(t);",
+      "  }",
+      "  if (!list.length) return null;",
+      "  return list.reduce(function(a, b) { return a + b; }, 0) / list.length;",
+      "}"
+    ].join("\n");
+
+    function createEmptyDays() {
+      const days = {};
+      for (let d = 1; d <= 5; d++) {
+        days[d] = {};
+        for (let i = 0; i < 16; i++) {
+          days[d][i] = {
+            juri1: { lantai: "", meja: "", sampah: "", note: "" },
+            juri2: { lantai: "", meja: "", sampah: "", note: "" },
+            juri3: { lantai: "", meja: "", sampah: "", note: "" }
+          };
+        }
+      }
+      return days;
+    }
+
+    function createDefaultState() {
+      return {
+        classes: DEFAULT_CLASSES.slice(),
+        tokens: Object.assign({}, DEFAULT_TOKENS),
+        locked: false,
+        gasUrl: "",
+        days: createEmptyDays(),
+        updatedAt: Date.now()
+      };
+    }
+
+    let appState = loadState();
+    let currentSession = null;
+    let selectedDay = 1;
+    let broadcastCh = null;
+
+    function loadState() {
+      const fallback = createDefaultState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        const mergedClasses = Array.isArray(parsed.classes) && parsed.classes.length === 16
+          ? parsed.classes.map((c, idx) => String(c || DEFAULT_CLASSES[idx]))
+          : DEFAULT_CLASSES.slice();
+        const mergedTokens = Object.assign({}, DEFAULT_TOKENS, parsed.tokens || {});
+        const mergedDays = createEmptyDays();
+        for (let d = 1; d <= 5; d++) {
+          for (let i = 0; i < 16; i++) {
+            const srcClass = (parsed.days && parsed.days[d] && parsed.days[d][i]) || {};
+            ["juri1", "juri2", "juri3"].forEach((jk) => {
+              const srcJ = srcClass[jk] || {};
+              mergedDays[d][i][jk] = {
+                lantai: srcJ.lantai === "" || srcJ.lantai === undefined || srcJ.lantai === null ? "" : Number(srcJ.lantai),
+                meja: srcJ.meja === "" || srcJ.meja === undefined || srcJ.meja === null ? "" : Number(srcJ.meja),
+                sampah: srcJ.sampah === "" || srcJ.sampah === undefined || srcJ.sampah === null ? "" : Number(srcJ.sampah),
+                note: String(srcJ.note || "")
+              };
+            });
+          }
+        }
+        return {
+          classes: mergedClasses,
+          tokens: mergedTokens,
+          locked: Boolean(parsed.locked),
+          gasUrl: String(parsed.gasUrl || ""),
+          days: mergedDays,
+          updatedAt: Number(parsed.updatedAt || Date.now())
+        };
+      } catch (err) {
+        return fallback;
+      }
+    }
+
+    function saveState(options = {}) {
+      appState.updatedAt = Date.now();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast("Peringatan: Penyimpanan lokal browser penuh.");
+      }
+      if (broadcastCh && !options.fromRemote) {
+        try {
+          broadcastCh.postMessage({ type: "STATE_UPDATED", state: appState });
+        } catch (e) {}
+      }
+      if (appState.gasUrl && options.syncGas) {
+        pushToGas(true);
+      }
+      renderAll();
+    }
+
+    function initSyncListeners() {
+      if ("BroadcastChannel" in window) {
+        try {
+          broadcastCh = new BroadcastChannel(CHANNEL_NAME);
+          broadcastCh.onmessage = (ev) => {
+            if (ev.data && ev.data.type === "STATE_UPDATED" && ev.data.state) {
+              appState = normalizeIncomingState(ev.data.state);
+              try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+              } catch (e) {}
+              renderAll();
+            }
+          };
+        } catch (e) {}
+      }
+      window.addEventListener("storage", (ev) => {
+        if (ev.key === STORAGE_KEY && ev.newValue) {
+          try {
+            appState = normalizeIncomingState(JSON.parse(ev.newValue));
+            renderAll();
+          } catch (e) {}
+        }
+      });
+    }
+
+    function normalizeIncomingState(incoming) {
+      const base = createDefaultState();
+      if (!incoming || typeof incoming !== "object") return base;
+      base.classes = Array.isArray(incoming.classes) && incoming.classes.length === 16
+        ? incoming.classes.map((c, idx) => String(c || DEFAULT_CLASSES[idx]))
+        : DEFAULT_CLASSES.slice();
+      base.tokens = Object.assign({}, DEFAULT_TOKENS, incoming.tokens || {});
+      base.locked = Boolean(incoming.locked);
+      base.gasUrl = String(incoming.gasUrl || appState.gasUrl || "");
+      base.updatedAt = Number(incoming.updatedAt || Date.now());
+      for (let d = 1; d <= 5; d++) {
+        for (let i = 0; i < 16; i++) {
+          const srcC = (incoming.days && incoming.days[d] && incoming.days[d][i]) || {};
+          ["juri1", "juri2", "juri3"].forEach((jk) => {
+            const srcJ = srcC[jk] || {};
+            base.days[d][i][jk] = {
+              lantai: srcJ.lantai === "" || srcJ.lantai === undefined || srcJ.lantai === null ? "" : Number(srcJ.lantai),
+              meja: srcJ.meja === "" || srcJ.meja === undefined || srcJ.meja === null ? "" : Number(srcJ.meja),
+              sampah: srcJ.sampah === "" || srcJ.sampah === undefined || srcJ.sampah === null ? "" : Number(srcJ.sampah),
+              note: String(srcJ.note || "")
+            };
+          });
+        }
+      }
+      return base;
+    }
+
+    function initQueryParams() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const gasParam = params.get("gas");
+        if (gasParam && gasParam.trim()) {
+          appState.gasUrl = gasParam.trim();
+          saveState({ syncGas: false });
+        }
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const wrap = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => {
+        el.remove();
+      }, 3200);
+    }
+
+    function toggleLoginTokenVisibility() {
+      const inp = document.getElementById("tokenInput");
+      const btn = document.getElementById("btnToggleTokenVis");
+      if (inp.type === "password") {
+        inp.type = "text";
+        btn.textContent = "Sembunyi";
+      } else {
+        inp.type = "password";
+        btn.textContent = "Lihat";
+      }
+    }
+
+    function handleLogin(event) {
+      event.preventDefault();
+      const raw = String(document.getElementById("tokenInput").value || "").trim().toUpperCase();
+      if (!raw) {
+        showToast("Silakan masukkan token akses terlebih dahulu.");
+        return;
+      }
+      const t = appState.tokens;
+      if (raw === t.admin) {
+        currentSession = { role: "admin", label: "Panitia / Admin", name: "Administrator" };
+      } else if (raw === t.juri1) {
+        currentSession = { role: "juri1", label: "Juri 1", name: "Jaenuri" };
+      } else if (raw === t.juri2) {
+        currentSession = { role: "juri2", label: "Juri 2", name: "Muhyiddin" };
+      } else if (raw === t.juri3) {
+        currentSession = { role: "juri3", label: "Juri 3", name: "Frisca" };
+      } else {
+        showToast("Token tidak dikenali. Periksa kembali token Anda.");
+        return;
+      }
+      document.getElementById("tokenInput").value = "";
+      document.getElementById("tokenInput").type = "password";
+      document.getElementById("btnToggleTokenVis").textContent = "Lihat";
+      showToast("Berhasil masuk sebagai " + currentSession.label + (currentSession.role !== "admin" ? " (" + currentSession.name + ")" : ""));
+      if (appState.gasUrl) {
+        pullFromGas(true);
+      }
+      renderAll();
+    }
+
+    function logoutUser() {
+      currentSession = null;
+      renderAll();
+      showToast("Anda telah keluar dari sesi.");
+    }
+
+    function copyJuriLink() {
+      let baseUrl = "";
+      try {
+        const u = new URL(window.location.href);
+        u.searchParams.delete("token");
+        if (appState.gasUrl) {
+          u.searchParams.set("gas", appState.gasUrl);
+        }
+        baseUrl = u.toString();
+      } catch (e) {
+        baseUrl = window.location.href;
+      }
+      copyToClipboard(baseUrl, "Link Juri berhasil disalin ke clipboard.");
+    }
+
+    function copyToClipboard(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg);
+        }).catch(() => {
+          fallbackCopy(text, successMsg);
+        });
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (e) {
+        showToast("Gagal menyalin otomatis.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function clampScoreValue(val) {
+      if (val === "" || val === null || val === undefined) return "";
+      const num = parseFloat(String(val).replace(",", "."));
+      if (isNaN(num)) return "";
+      if (num > 4) return 4;
+      if (num < 1) return 1;
+      return Math.round(num * 100) / 100;
+    }
+
+    function calcJuriTotal(entry) {
+      if (!entry) return null;
+      if (entry.lantai === "" || entry.meja === "" || entry.sampah === "") return null;
+      const a = Number(entry.lantai);
+      const b = Number(entry.meja);
+      const c = Number(entry.sampah);
+      if (isNaN(a) || isNaN(b) || isNaN(c)) return null;
+      const total = (((a * 0.35) + (b * 0.35) + (c * 0.30)) / 4) * 100;
+      return Math.round(total * 100) / 100;
+    }
+
+    function calcJuri5DayFinal(jKey, classIdx) {
+      const dayTotals = [];
+      for (let d = 1; d <= 5; d++) {
+        const entry = appState.days && appState.days[d] && appState.days[d][classIdx] && appState.days[d][classIdx][jKey];
+        const t = calcJuriTotal(entry);
+        if (t !== null) {
+          dayTotals.push(t);
+        }
+      }
+      if (dayTotals.length === 0) return { score: null, daysCount: 0 };
+      const avg = dayTotals.reduce((acc, v) => acc + v, 0) / dayTotals.length;
+      return {
+        score: Math.round(avg * 100) / 100,
+        daysCount: dayTotals.length
+      };
+    }
+
+    function calcGasJuri5Day(days, classIdx, jKey) {
+      const list = [];
+      for (let day = 1; day <= 5; day++) {
+        const dObj = days[day] || {};
+        const cObj = dObj[classIdx] || {};
+        const t = calcJuriTotal(cObj[jKey]);
+        if (t !== null) list.push(t);
+      }
+      if (!list.length) return null;
+      return list.reduce((a, b) => a + b, 0) / list.length;
+    }
+
+    function getClass5DayJuriSummary(classIdx) {
+      const f1 = calcJuri5DayFinal("juri1", classIdx);
+      const f2 = calcJuri5DayFinal("juri2", classIdx);
+      const f3 = calcJuri5DayFinal("juri3", classIdx);
+
+      const validFinalScores = [f1.score, f2.score, f3.score].filter((v) => v !== null);
+      const finalScore = validFinalScores.length > 0
+        ? Math.round((validFinalScores.reduce((acc, v) => acc + v, 0) / validFinalScores.length) * 100) / 100
+        : null;
+
+      const notes = [];
+      for (let d = 1; d <= 5; d++) {
+        const cObj = (appState.days[d] && appState.days[d][classIdx]) || {};
+        ["juri1", "juri2", "juri3"].forEach((jk) => {
+          const n = (cObj[jk] && cObj[jk].note || "").trim();
+          if (n) {
+            notes.push("H" + d + " " + JURI_META[jk].label + ": " + n);
+          }
+        });
+      }
+
+      return {
+        classIdx,
+        className: appState.classes[classIdx],
+        f1,
+        f2,
+        f3,
+        judgesCount: validFinalScores.length,
+        finalScore,
+        notesText: notes.length > 0 ? notes.join(" | ") : "-"
+      };
+    }
+
+    function getPredikat(score, judgesCount) {
+      if (score === null || judgesCount === 0) {
+        return { label: "Belum Dinilai", cls: "p-belum" };
+      }
+      if (score >= 85) {
+        return { label: "Sangat Bersih", cls: "p-sangat" };
+      }
+      if (score >= 75) {
+        return { label: "Bersih", cls: "p-bersih" };
+      }
+      if (score >= 60) {
+        return { label: "Cukup Bersih", cls: "p-cukup" };
+      }
+      return { label: "Perlu Pembinaan", cls: "p-bina" };
+    }
+
+    function renderAll() {
+      const syncPill = document.getElementById("syncStatusPill");
+      syncPill.textContent = appState.gasUrl ? "Sync: GAS Aktif" : "Sync: Lokal";
+
+      const lockPill = document.getElementById("lockStatusPill");
+      if (appState.locked) {
+        lockPill.textContent = "Status: Terkunci";
+        lockPill.className = "lock-pill lock-closed";
+      } else {
+        lockPill.textContent = "Status: Terbuka";
+        lockPill.className = "lock-pill lock-open";
+      }
+
+      const loginView = document.getElementById("loginView");
+      const mainTopbar = document.getElementById("mainTopbar");
+      const dashView = document.getElementById("dashboardView");
+      const roleBadge = document.getElementById("activeRoleBadge");
+      const btnLogout = document.getElementById("btnLogout");
+
+      if (!currentSession) {
+        loginView.classList.remove("hidden");
+        mainTopbar.classList.add("hidden");
+        dashView.classList.add("hidden");
+        roleBadge.classList.add("hidden");
+        btnLogout.classList.add("hidden");
+        return;
+      }
+
+      loginView.classList.add("hidden");
+      mainTopbar.classList.remove("hidden");
+      dashView.classList.remove("hidden");
+      roleBadge.classList.remove("hidden");
+      btnLogout.classList.remove("hidden");
+
+      roleBadge.textContent = currentSession.role === "admin"
+        ? "Peran: Panitia / Admin"
+        : "Peran: " + currentSession.label + " (" + currentSession.name + ")";
+
+      document.getElementById("dashboardHeading").textContent = currentSession.role === "admin"
+        ? "Dashboard Panitia / Admin"
+        : "Dashboard Penilaian — " + currentSession.label + " (" + currentSession.name + ")";
+
+      document.getElementById("dashboardSubheading").textContent =
+        "SDN 190 Cisaranten Kidul • Hari ke-" + selectedDay + " dari 5 Hari Penilaian";
+
+      const isAdmin = currentSession.role === "admin";
+      document.getElementById("btnToggleLock").classList.toggle("hidden", !isAdmin);
+      document.getElementById("btnEditClasses").classList.toggle("hidden", !isAdmin);
+      document.getElementById("btnManageTokens").classList.toggle("hidden", !isAdmin);
+      document.getElementById("btnGasConfig").classList.toggle("hidden", !isAdmin);
+
+      if (isAdmin) {
+        document.getElementById("btnToggleLock").textContent = appState.locked ? "Buka Kunci Penilaian" : "Kunci Penilaian";
+      }
+
+      renderDayTabs();
+
+      if (isAdmin) {
+        document.getElementById("juriSection").classList.add("hidden");
+        document.getElementById("adminSection").classList.remove("hidden");
+        renderAdminDashboard();
+      } else {
+        document.getElementById("adminSection").classList.add("hidden");
+        document.getElementById("juriSection").classList.remove("hidden");
+        renderJuriDashboard();
+      }
+    }
+
+    function renderDayTabs() {
+      const tabsEl = document.getElementById("dayTabs");
+      tabsEl.innerHTML = "";
+      for (let d = 1; d <= 5; d++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "day-btn" + (d === selectedDay ? " active" : "");
+        btn.textContent = "Hari ke-" + d;
+        btn.onclick = () => {
+          selectedDay = d;
+          renderAll();
+        };
+        tabsEl.appendChild(btn);
+      }
+
+      let totalFilled = 0;
+      for (let i = 0; i < 16; i++) {
+        ["juri1", "juri2", "juri3"].forEach((jk) => {
+          if (calcJuriTotal(appState.days[selectedDay][i][jk]) !== null) {
+            totalFilled++;
+          }
+        });
+      }
+      document.getElementById("daySummaryNote").textContent =
+        "Entri juri terisi pada Hari ke-" + selectedDay + ": " + totalFilled + " / 48";
+    }
+
+    function renderJuriDashboard() {
+      const jKey = currentSession.role;
+      const meta = JURI_META[jKey];
+      document.getElementById("juriFormTitle").textContent =
+        "Form Penilaian " + meta.label + " (" + meta.name + ") — Hari ke-" + selectedDay;
+
+      const resetBtn = document.getElementById("btnResetMyScores");
+      resetBtn.disabled = appState.locked;
+
+      const tbody = document.getElementById("juriTableBody");
+      tbody.innerHTML = "";
+
+      let doneCount = 0;
+
+      for (let i = 0; i < 16; i++) {
+        const className = appState.classes[i];
+        const entry = appState.days[selectedDay][i][jKey];
+        const total = calcJuriTotal(entry);
+        const hasAny = entry.lantai !== "" || entry.meja !== "" || entry.sampah !== "" || (entry.note && entry.note.trim() !== "");
+
+        let statusHtml = '<span class="badge b-none">Belum Dinilai</span>';
+        if (total !== null) {
+          doneCount++;
+          statusHtml = '<span class="badge b-done">Selesai</span>';
+        } else if (hasAny) {
+          statusHtml = '<span class="badge b-partial">Sebagian</span>';
+        }
+
+        const tr = document.createElement("tr");
+        tr.innerHTML =
+          "<td><strong>" + (i + 1) + "</strong></td>" +
+          "<td><strong>" + escapeHtml(className) + "</strong></td>" +
+          '<td><input type="number" class="num-input" min="1" max="4" step="0.1" value="' + escapeAttr(entry.lantai) + '" ' + (appState.locked ? "disabled" : "") + ' onchange="onJuriScoreChange(' + i + ', \'lantai\', this.value)" onblur="onJuriScoreChange(' + i + ', \'lantai\', this.value)" /></td>' +
+          '<td><input type="number" class="num-input" min="1" max="4" step="0.1" value="' + escapeAttr(entry.meja) + '" ' + (appState.locked ? "disabled" : "") + ' onchange="onJuriScoreChange(' + i + ', \'meja\', this.value)" onblur="onJuriScoreChange(' + i + ', \'meja\', this.value)" /></td>' +
+          '<td><input type="number" class="num-input" min="1" max="4" step="0.1" value="' + escapeAttr(entry.sampah) + '" ' + (appState.locked ? "disabled" : "") + ' onchange="onJuriScoreChange(' + i + ', \'sampah\', this.value)" onblur="onJuriScoreChange(' + i + ', \'sampah\', this.value)" /></td>' +
+          '<td><strong style="font-size:0.98rem;color:#0f766e;">' + (total !== null ? total.toFixed(2) : "-") + "</strong></td>" +
+          "<td>" + (function() { const f5 = calcJuri5DayFinal(jKey, i); return f5.score !== null ? '<div><strong style="font-size:0.98rem;color:#1d4ed8;">' + f5.score.toFixed(2) + '</strong></div><div style="font-size:0.72rem;color:var(--ink-soft);">' + f5.daysCount + '/5 hari</div>' : '<span style="color:var(--ink-soft);">-</span>'; })() + "</td>" +
+          '<td><input type="text" class="note-input" placeholder="Catatan kelas..." value="' + escapeAttr(entry.note) + '" ' + (appState.locked ? "disabled" : "") + ' onchange="onJuriNoteChange(' + i + ', this.value)" /></td>' +
+          "<td>" + statusHtml + "</td>";
+
+        tbody.appendChild(tr);
+      }
+
+      const badge = document.getElementById("juriProgressBadge");
+      badge.textContent = doneCount + " / 16 Kelas Dinilai";
+      badge.className = "badge " + (doneCount === 16 ? "b-done" : (doneCount > 0 ? "b-partial" : "b-none"));
+    }
+
+    function onJuriScoreChange(classIdx, field, rawVal) {
+      if (appState.locked) {
+        showToast("Penilaian sedang dikunci oleh Panitia.");
+        renderAll();
+        return;
+      }
+      if (!currentSession || currentSession.role === "admin") return;
+      const clamped = clampScoreValue(rawVal);
+      if (rawVal !== "" && clamped === 4 && parseFloat(String(rawVal).replace(",", ".")) > 4) {
+        showToast("Nilai maksimal adalah 4. Disesuaikan otomatis menjadi 4.");
+      }
+      appState.days[selectedDay][classIdx][currentSession.role][field] = clamped;
+      saveState({ syncGas: true });
+    }
+
+    function onJuriNoteChange(classIdx, rawNote) {
+      if (appState.locked) {
+        showToast("Penilaian sedang dikunci oleh Panitia.");
+        renderAll();
+        return;
+      }
+      if (!currentSession || currentSession.role === "admin") return;
+      appState.days[selectedDay][classIdx][currentSession.role].note = String(rawNote || "");
+      saveState({ syncGas: true });
+    }
+
+    function resetMyScoresForDay() {
+      if (appState.locked) {
+        showToast("Penilaian sedang dikunci oleh Panitia.");
+        return;
+      }
+      if (!currentSession || currentSession.role === "admin") return;
+      const ok = confirm("Reset semua nilai dan catatan Anda pada Hari ke-" + selectedDay + "?");
+      if (!ok) return;
+      for (let i = 0; i < 16; i++) {
+        appState.days[selectedDay][i][currentSession.role] = {
+          lantai: "",
+          meja: "",
+          sampah: "",
+          note: ""
+        };
+      }
+      saveState({ syncGas: true });
+      showToast("Nilai Anda pada Hari ke-" + selectedDay + " telah direset.");
+    }
+
+    function renderAdminDashboard() {
+      const rekaps = [];
+      let totalFiveDayEntries = 0;
+      for (let i = 0; i < 16; i++) {
+        const r = getClass5DayJuriSummary(i);
+        rekaps.push(r);
+        totalFiveDayEntries += r.judgesCount;
+      }
+
+      document.getElementById("statTotalClasses").textContent = "16 Kelas";
+      document.getElementById("statDayLabel").textContent = "Akumulasi Nilai Akhir 5 Hari";
+      document.getElementById("statProgressCount").textContent = totalFiveDayEntries + " / 48";
+      const pct = ((totalFiveDayEntries / 48) * 100).toFixed(1);
+      document.getElementById("statProgressPct").textContent = pct + "% nilai akhir 5 hari terisi (3 juri × 16 kelas)";
+
+      const scoredClasses = rekaps.filter((r) => r.finalScore !== null);
+      if (scoredClasses.length > 0) {
+        const avgSchool = scoredClasses.reduce((acc, r) => acc + r.finalScore, 0) / scoredClasses.length;
+        document.getElementById("statSchoolAvg").textContent = avgSchool.toFixed(2);
+
+        const sortedDesc = scoredClasses.slice().sort((a, b) => b.finalScore - a.finalScore);
+        const topVal = sortedDesc[0].finalScore;
+        const topClasses = sortedDesc.filter((r) => r.finalScore === topVal).map((r) => r.className);
+        document.getElementById("statHighestScore").textContent = topVal.toFixed(2);
+        document.getElementById("statHighestClass").textContent = topClasses.join(", ");
+      } else {
+        document.getElementById("statSchoolAvg").textContent = "0.00";
+        document.getElementById("statHighestScore").textContent = "0.00";
+        document.getElementById("statHighestClass").textContent = "Belum ada nilai akhir 5 hari";
+      }
+
+      renderPodiums(scoredClasses);
+      renderRekapTable(rekaps);
+      renderKlasemenTable(rekaps);
+    }
+
+    function renderPodiums(scoredClasses) {
+      const cleanEl = document.getElementById("podiumCleanList");
+      const dirtyEl = document.getElementById("podiumDirtyList");
+      cleanEl.innerHTML = "";
+      dirtyEl.innerHTML = "";
+
+      if (scoredClasses.length === 0) {
+        cleanEl.innerHTML = '<div style="font-size:0.84rem;color:var(--ink-soft);">Belum ada kelas yang memiliki nilai akhir 5 hari.</div>';
+        dirtyEl.innerHTML = '<div style="font-size:0.84rem;color:var(--ink-soft);">Belum ada kelas yang memiliki nilai akhir 5 hari.</div>';
+        return;
+      }
+
+      const cleanTop3 = scoredClasses.slice().sort((a, b) => b.finalScore - a.finalScore).slice(0, 3);
+      const rankClassesClean = ["rank-gold", "rank-silver", "rank-bronze"];
+      cleanTop3.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "podium-item";
+        div.innerHTML =
+          '<div style="display:flex;align-items:center;gap:12px;">' +
+            '<span class="podium-rank ' + rankClassesClean[idx] + '">#' + (idx + 1) + "</span>" +
+            '<div><strong style="font-size:0.94rem;">' + escapeHtml(item.className) + '</strong><div style="font-size:0.76rem;color:var(--ink-soft);">' + item.judgesCount + " nilai akhir juri</div></div>" +
+          "</div>" +
+          '<strong style="font-size:1.08rem;color:#15803d;">' + item.finalScore.toFixed(2) + "</strong>";
+        cleanEl.appendChild(div);
+      });
+
+      const dirtyTop3 = scoredClasses.slice().sort((a, b) => a.finalScore - b.finalScore).slice(0, 3);
+      dirtyTop3.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "podium-item";
+        div.innerHTML =
+          '<div style="display:flex;align-items:center;gap:12px;">' +
+            '<span class="podium-rank rank-low">#' + (idx + 1) + "</span>" +
+            '<div><strong style="font-size:0.94rem;">' + escapeHtml(item.className) + '</strong><div style="font-size:0.76rem;color:var(--ink-soft);">' + item.judgesCount + " nilai akhir juri</div></div>" +
+          "</div>" +
+          '<strong style="font-size:1.08rem;color:#be123c;">' + item.finalScore.toFixed(2) + "</strong>";
+        dirtyEl.appendChild(div);
+      });
+    }
+
+    function formatJuri5DayCell(summary5Day) {
+      if (!summary5Day || summary5Day.score === null) {
+        return '<span style="color:var(--ink-soft);">-</span>';
+      }
+      return '<div><strong style="font-size:0.96rem;color:#0f172a;">' + summary5Day.score.toFixed(2) + '</strong></div>' +
+             '<div style="font-size:0.72rem;color:var(--ink-soft);">' + summary5Day.daysCount + '/5 hari</div>';
+    }
+
+    function renderRekapTable(rekaps) {
+      const tbody = document.getElementById("rekapTableBody");
+      tbody.innerHTML = "";
+      rekaps.forEach((r) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML =
+          "<td><strong>" + (r.classIdx + 1) + "</strong></td>" +
+          "<td><strong>" + escapeHtml(r.className) + "</strong></td>" +
+          "<td>" + formatJuri5DayCell(r.f1) + "</td>" +
+          "<td>" + formatJuri5DayCell(r.f2) + "</td>" +
+          "<td>" + formatJuri5DayCell(r.f3) + "</td>" +
+          '<td><strong style="font-size:0.98rem;color:#1d4ed8;">' + (r.finalScore !== null ? r.finalScore.toFixed(2) : "-") + "</strong></td>" +
+          '<td style="max-width:260px;font-size:0.8rem;color:var(--ink-muted);">' + escapeHtml(r.notesText) + "</td>";
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderKlasemenTable(rekaps) {
+      const sorted = rekaps.slice().sort((a, b) => {
+        if (a.finalScore === null && b.finalScore === null) return a.classIdx - b.classIdx;
+        if (a.finalScore === null) return 1;
+        if (b.finalScore === null) return -1;
+        if (b.finalScore !== a.finalScore) return b.finalScore - a.finalScore;
+        return a.classIdx - b.classIdx;
+      });
+
+      const tbody = document.getElementById("klasemenTableBody");
+      tbody.innerHTML = "";
+
+      let currentRank = 0;
+      let prevScore = null;
+
+      sorted.forEach((r, idx) => {
+        if (r.finalScore === null) {
+          currentRank = null;
+        } else if (prevScore === null || r.finalScore !== prevScore) {
+          currentRank = idx + 1;
+          prevScore = r.finalScore;
+        }
+
+        const pred = getPredikat(r.finalScore, r.judgesCount);
+        const tr = document.createElement("tr");
+        tr.innerHTML =
+          "<td><strong>" + (currentRank !== null ? "#" + currentRank : "-") + "</strong></td>" +
+          "<td><strong>" + escapeHtml(r.className) + "</strong></td>" +
+          "<td>" + r.judgesCount + " / 3 Juri</td>" +
+          '<td><strong style="font-size:0.96rem;">' + (r.finalScore !== null ? r.finalScore.toFixed(2) : "-") + "</strong></td>" +
+          '<td><span class="badge ' + pred.cls + '">' + pred.label + "</span></td>";
+        tbody.appendChild(tr);
+      });
+    }
+
+    function toggleLockAssessment() {
+      if (!currentSession || currentSession.role !== "admin") return;
+      appState.locked = !appState.locked;
+      saveState({ syncGas: true });
+      showToast(appState.locked ? "Penilaian dikunci untuk semua juri." : "Kunci penilaian dibuka.");
+    }
+
+    function openModal(modalId) {
+      if (modalId === "tokenModal") {
+        document.getElementById("editTokenAdmin").value = appState.tokens.admin;
+        document.getElementById("editTokenJuri1").value = appState.tokens.juri1;
+        document.getElementById("editTokenJuri2").value = appState.tokens.juri2;
+        document.getElementById("editTokenJuri3").value = appState.tokens.juri3;
+      } else if (modalId === "classModal") {
+        const grid = document.getElementById("classInputsGrid");
+        grid.innerHTML = "";
+        for (let i = 0; i < 16; i++) {
+          const div = document.createElement("div");
+          div.innerHTML =
+            '<label style="display:block;font-size:0.78rem;font-weight:700;margin-bottom:3px;">Kelas #' + (i + 1) + "</label>" +
+            '<input id="classEditInput_' + i + '" type="text" style="width:100%;" value="' + escapeAttr(appState.classes[i]) + '" required />';
+          grid.appendChild(div);
+        }
+      } else if (modalId === "gasModal") {
+        document.getElementById("gasUrlInput").value = appState.gasUrl || "";
+        document.getElementById("gasCodeBlock").textContent = GAS_SCRIPT_TEMPLATE;
+      }
+      document.getElementById(modalId).classList.add("open");
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove("open");
+    }
+
+    function backdropClose(event, modalId) {
+      if (event.target && event.target.id === modalId) {
+        closeModal(modalId);
+      }
+    }
+
+    function saveTokens(event) {
+      event.preventDefault();
+      const tAdmin = String(document.getElementById("editTokenAdmin").value || "").trim().toUpperCase();
+      const tJ1 = String(document.getElementById("editTokenJuri1").value || "").trim().toUpperCase();
+      const tJ2 = String(document.getElementById("editTokenJuri2").value || "").trim().toUpperCase();
+      const tJ3 = String(document.getElementById("editTokenJuri3").value || "").trim().toUpperCase();
+
+      const arr = [tAdmin, tJ1, tJ2, tJ3];
+      if (arr.some((v) => !v)) {
+        showToast("Semua token wajib terisi dan tidak boleh kosong.");
+        return;
+      }
+      if (new Set(arr).size !== arr.length) {
+        showToast("Token tidak boleh ada yang sama! Gunakan token unik untuk tiap peran.");
+        return;
+      }
+
+      appState.tokens = { admin: tAdmin, juri1: tJ1, juri2: tJ2, juri3: tJ3 };
+      saveState({ syncGas: true });
+      closeModal("tokenModal");
+      showToast("Token akses berhasil diperbarui.");
+    }
+
+    function resetTokensToDefault() {
+      document.getElementById("editTokenAdmin").value = DEFAULT_TOKENS.admin;
+      document.getElementById("editTokenJuri1").value = DEFAULT_TOKENS.juri1;
+      document.getElementById("editTokenJuri2").value = DEFAULT_TOKENS.juri2;
+      document.getElementById("editTokenJuri3").value = DEFAULT_TOKENS.juri3;
+      showToast("Kolom token dikembalikan ke bawaan. Klik Simpan Token untuk menerapkan.");
+    }
+
+    function saveClassNames(event) {
+      event.preventDefault();
+      const nextClasses = [];
+      for (let i = 0; i < 16; i++) {
+        const val = String(document.getElementById("classEditInput_" + i).value || "").trim();
+        if (!val) {
+          showToast("Nama kelas #" + (i + 1) + " tidak boleh kosong.");
+          return;
+        }
+        nextClasses.push(val);
+      }
+      appState.classes = nextClasses;
+      saveState({ syncGas: true });
+      closeModal("classModal");
+      showToast("Daftar 16 kelas berhasil disimpan.");
+    }
+
+    function resetClassNamesToDefault() {
+      for (let i = 0; i < 16; i++) {
+        const el = document.getElementById("classEditInput_" + i);
+        if (el) el.value = DEFAULT_CLASSES[i];
+      }
+      showToast("Nama kelas dikembalikan ke bawaan. Klik Simpan 16 Kelas untuk menerapkan.");
+    }
+
+    function printReport() {
+      window.print();
+    }
+
+    function csvEscape(val) {
+      const str = String(val === null || val === undefined ? "" : val);
+      const safe = str.replace(/"/g, '""');
+      return '"' + safe + '"';
+    }
+
+    function exportCSV() {
+      const headers = [
+        "No",
+        "Nama Kelas",
+        "Nilai Akhir Juri 1 (5 Hari)",
+        "Hari Terisi Juri 1",
+        "Nilai Akhir Juri 2 (5 Hari)",
+        "Hari Terisi Juri 2",
+        "Nilai Akhir Juri 3 (5 Hari)",
+        "Hari Terisi Juri 3",
+        "Nilai Akhir Gabungan",
+        "Predikat",
+        "Catatan"
+      ];
+
+      const lines = [headers.map(csvEscape).join(",")];
+
+      for (let i = 0; i < 16; i++) {
+        const r = getClass5DayJuriSummary(i);
+        const pred = getPredikat(r.finalScore, r.judgesCount).label;
+        const row = [
+          i + 1,
+          r.className,
+          r.f1.score !== null ? r.f1.score.toFixed(2) : "",
+          r.f1.daysCount + "/5",
+          r.f2.score !== null ? r.f2.score.toFixed(2) : "",
+          r.f2.daysCount + "/5",
+          r.f3.score !== null ? r.f3.score.toFixed(2) : "",
+          r.f3.daysCount + "/5",
+          r.finalScore !== null ? r.finalScore.toFixed(2) : "",
+          pred,
+          r.notesText
+        ];
+        lines.push(row.map(csvEscape).join(","));
+      }
+
+      const bom = "\uFEFF";
+      const csvContent = bom + lines.join("\r\n");
+      downloadFile(csvContent, "Rekap_Nilai_Akhir_5Hari_SDN190.csv", "text/csv;charset=utf-8;");
+      showToast("File CSV / Excel berhasil diunduh.");
+    }
+
+    function exportJSON() {
+      const payload = {
+        app: "SDN190_LOMBA_KEBERSIHAN_KELAS",
+        exportedAt: new Date().toISOString(),
+        data: appState
+      };
+      downloadFile(JSON.stringify(payload, null, 2), "Backup_Lomba_Kebersihan_SDN190.json", "application/json;charset=utf-8;");
+      showToast("Backup JSON berhasil diekspor.");
+    }
+
+    function triggerImportJSON() {
+      document.getElementById("importJsonFile").click();
+    }
+
+    function handleImportJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      event.target.value = "";
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(String(e.target.result || ""));
+          const rawState = parsed && parsed.data ? parsed.data : parsed;
+          appState = normalizeIncomingState(rawState);
+          saveState({ syncGas: true });
+          showToast("Data JSON berhasil diimpor.");
+        } catch (err) {
+          showToast("Format file JSON tidak valid.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function downloadFile(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function saveGasUrl() {
+      const val = String(document.getElementById("gasUrlInput").value || "").trim();
+      appState.gasUrl = val;
+      saveState({ syncGas: false });
+      showToast(val ? "URL Google Apps Script disimpan." : "URL Google Apps Script dikosongkan.");
+    }
+
+    function copyGasCode() {
+      copyToClipboard(GAS_SCRIPT_TEMPLATE, "Kode Code.gs berhasil disalin.");
+    }
+
+    function pushToGas(silent = false) {
+      if (!appState.gasUrl) {
+        if (!silent) showToast("Masukkan URL Web App GAS terlebih dahulu.");
+        return;
+      }
+      fetch(appState.gasUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "saveAll", data: appState })
+      })
+        .then((res) => res.json())
+        .then((json) => {
+          if (!silent) {
+            showToast(json && json.ok ? "Data berhasil dikirim ke Google Sheets." : "Respon GAS diterima.");
+          }
+        })
+        .catch(() => {
+          if (!silent) showToast("Gagal mengirim ke GAS. Periksa deployment Web App (Anyone).");
+        });
+    }
+
+    function pullFromGas(silent = false) {
+      if (!appState.gasUrl) {
+        if (!silent) showToast("Masukkan URL Web App GAS terlebih dahulu.");
+        return;
+      }
+      fetch(appState.gasUrl)
+        .then((res) => res.json())
+        .then((json) => {
+          if (json && json.ok && json.data) {
+            appState = normalizeIncomingState(json.data);
+            saveState({ syncGas: false, fromRemote: true });
+            if (!silent) showToast("Data terbaru berhasil ditarik dari Google Sheets.");
+          } else if (!silent) {
+            showToast("Belum ada data tersimpan di Google Sheets.");
+          }
+        })
+        .catch(() => {
+          if (!silent) showToast("Gagal menarik data dari GAS.");
+        });
+    }
+
+    function escapeHtml(str) {
+      return String(str === null || str === undefined ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+
+    document.addEventListener("DOMContentLoaded", function() {
+      const form = document.getElementById("loginForm");
+      const btnVis = document.getElementById("btnToggleTokenVis");
+      const inp = document.getElementById("tokenInput");
+      if (form) {
+        form.addEventListener("submit", function(e) {
+          handleLogin(e);
+        });
+      }
+      if (btnVis) {
+        btnVis.addEventListener("click", function(e) {
+          e.preventDefault();
+          toggleLoginTokenVisibility();
+        });
+      }
+      if (inp) {
+        inp.addEventListener("input", function() {
+          this.value = this.value.toUpperCase();
+        });
+      }
+      renderAll();
+    });
+
+    initQueryParams();
+    initSyncListeners();
+    renderAll();
+  </script>
+</body>
+</html>
